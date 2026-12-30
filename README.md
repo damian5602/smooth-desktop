@@ -8,6 +8,8 @@ Run `SmoothDesktop.exe --demo` for a window with sample icons. Only a managed se
 
 This first version uses a fixed grid. It does not reproduce Explorer's shell extensions or saved icon positions.
 
+Choose **Smooth Shell → Appearance → Desktop** to follow the bar or use Light, Dark or Glass. The desktop and the demo window follow changes to this setting.
+
 ## Build and test
 
 Use Windows x64 and the .NET 10 SDK. Check out [smooth-shell](https://github.com/damian5602/smooth-shell) next to this repository. The shared Kit sources compile into this executable. There is no shared runtime DLL to replace.

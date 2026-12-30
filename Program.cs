@@ -94,7 +94,7 @@ class Desktop
 
     static Grid Content(bool primary)
     {
-        var prefs = demo ? new Preferences() : Read();
+        var prefs = Preview ? new Preferences() : Read();
         Theme(prefs, Preview);
         var root = new Grid { Background = new LinearGradientBrush(Color.FromRgb(25, 41, 57), Color.FromRgb(31, 83, 78), 40) };
         if (!demo)
@@ -196,11 +196,16 @@ class Desktop
         demo = args is not ["--session"];
         if (demo)
         {
-            Theme(new(), true);
+            Theme(new(), args.Contains("--preview") || args.Contains("--self-test"));
             var view = Content(true);
             if (args is ["--preview", var path]) Snapshot(view, path, 780, 490);
             else if (args is ["--self-test"]) Check(view.Children.Count == 2 && Time.Text == "10:24");
-            else new Application().Run(new Window { Title = "Smooth Desktop", Width = 800, Height = 540, Content = view });
+            else
+            {
+                var sample = new Window { Title = "Smooth Desktop", Width = 800, Height = 540, Content = view };
+                Watch(sample, () => sample.Content = Content(true));
+                new Application().Run(sample);
+            }
             return;
         }
         using var stop = EventWaitHandle.OpenExisting(@"Local\SmoothShell.Restore");
